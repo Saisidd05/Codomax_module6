@@ -1,0 +1,11 @@
+Nexa AI Capstone — Architecture & Feature Guide
+
+1. Overview
+Nexa AI is a full-stack Generative AI assistant built by Sai Siddharth N for the CodoMax AI Engineering Capstone. It integrates:
+- Google Gemini API (google-genai) with real-time SSE & Streamlit streaming.
+- Prompt Engineering with customizable system instructions and schema-enforced Structured JSON mode.
+- Retrieval-Augmented Generation (RAG) using Sentence Transformers (all-MiniLM-L6-v2) and ChromaDB.
+- Native Gemini Tool Calling & Agent Loop with 9 tools: live weather, timezone-aware date/time, live news, currency FX, crypto prices, Wikipedia search, AST-safe calculator, text analyzer, and RAG document search.
+
+2. RAG Pipeline Behavior
+Uploaded PDF and TXT files are validated, extracted, split into 500-character overlapping chunks (100-character overlap), embedded locally, and persisted in ChromaDB. When a user asks a question about uploaded documents, the agent invokes the `search_documents` tool, retrieves the top-k most relevant chunks, and cites the source filename and chunk index.

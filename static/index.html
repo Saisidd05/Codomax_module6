@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nexa AI — real-time Gemini AI chat assistant with live web tools, structured outputs, and token cost management." />
+  <title>Nexa AI — Real-time AI Chat Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Landing Page View (Preserved) -->
+  <div id="landing-view" class="landing-view">
+    <header class="landing-nav">
+      <a class="brand" href="/" aria-label="Nexa AI home">
+        <span class="brand-mark">✦</span>
+        <span>
+          <strong>Nexa AI</strong>
+          <small>Real-time LLM workspace</small>
+        </span>
+      </a>
+      <nav class="landing-links" aria-label="Landing navigation">
+        <a href="#features">Features</a>
+        <a href="#live-tools">Live Tools</a>
+        <button id="landing-signin-btn" class="ghost-btn" type="button">Sign In</button>
+        <button id="landing-signup-btn" class="secondary-btn" type="button">Sign Up</button>
+        <button id="landing-profile-btn" class="landing-profile-chip" type="button" hidden>
+          <span id="landing-avatar" class="mini-avatar">Y</span>
+          <span id="landing-profile-name">Profile</span>
+        </button>
+        <button id="landing-launch-btn" class="primary-btn" type="button">Start Chatting →</button>
+      </nav>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero-section">
+        <div class="hero-copy">
+        <span class="hero-pill">✦ Powered by Gemini API · Live Streaming &amp; Real-Time Tools</span>
+        <h1>Work at the speed of <em>thought.</em></h1>
+        <p class="hero-subtitle">
+          A real-time AI workspace that streams answers, pulls live information, and turns every conversation into clear next steps.
+        </p>
+        <div class="hero-actions">
+          <button id="hero-start-chat" class="primary-btn large" type="button">Start Chatting →</button>
+          <button id="hero-structured-chat" class="secondary-btn large" type="button">Try Structured Mode</button>
+        </div>
+        <div class="hero-proof"><span>●</span> Live streaming <i></i> Weather, news &amp; FX <i></i> Free to start</div>
+
+        </div>
+
+        <div class="hero-product" aria-label="Nexa AI chat preview">
+          <div class="product-window">
+            <div class="product-topbar"><span class="window-dots"><i></i><i></i><i></i></span><span>nexa / live workspace</span><b>⌘ K</b></div>
+            <div class="product-body">
+              <div class="preview-side"><span class="preview-logo">✦</span><span class="preview-new">＋ New chat</span><small>RECENT</small><p class="preview-active">Market research</p><p>Trip planning</p><p>Product launch</p><small>TOOLS</small><p>⚡ Live data on</p></div>
+              <div class="preview-chat">
+                <span class="preview-model">Gemini Flash-Lite <b>⌄</b></span>
+                <div class="preview-question">What’s changing in AI this week?</div>
+                <div class="preview-answer"><span class="preview-spark">✦</span><p><strong>Here’s the live brief.</strong><br />Three shifts are shaping the conversation:</p><ul><li>Faster multimodal models</li><li>AI agents in daily workflows</li><li>Trusted, cited answers</li></ul><div class="preview-tags"><b>⚡ live news</b><b>3 sources</b></div></div>
+                <div class="preview-input">Ask anything <span>↑</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-insight"><span>⚡</span><p><b>Live answer delivered</b><small>Streaming in real time</small></p></div>
+          <div class="floating-stat"><strong>0.8s</strong><span>first token</span></div>
+        </div>
+
+        <div class="hero-quick-prompts">
+          <span>Try live now:</span>
+          <button type="button" class="quick-chip" data-landing-prompt="What is the weather and current local time right now?">☀ Live Weather &amp; Time</button>
+          <button type="button" class="quick-chip" data-landing-prompt="What are the latest top news headlines in technology today?">📰 Latest Tech News</button>
+          <button type="button" class="quick-chip" data-landing-prompt="Convert 100 USD to INR at today's live exchange rate.">💱 Live USD → INR</button>
+        </div>
+      </section>
+
+      <section class="landing-stats" aria-label="Nexa AI highlights">
+        <div><strong>Real-time</strong><span>token streaming</span></div>
+        <div><strong>6 live tools</strong><span>for current answers</span></div>
+        <div><strong>Built-in control</strong><span>for tokens &amp; cost</span></div>
+        <div><strong>Your workspace</strong><span>saved as you go</span></div>
+      </section>
+
+      <section id="features" class="feature-grid" aria-label="Core capabilities">
+        <article class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Real-Time SSE Streaming</h3>
+          <p>Watch responses stream word-by-word with instant mid-stream Stop control and automatic retry handling.</p>
+        </article>
+        <article id="live-tools" class="feature-card">
+          <span class="feature-icon">🌐</span>
+          <h3>Live Data Tools</h3>
+          <p>Fetches live local weather, current date/time, breaking news headlines, currency FX rates, and crypto prices.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">🧩</span>
+          <h3>Structured JSON Mode</h3>
+          <p>Switch to schema-validated JSON cards with summaries, key points, action items, confidence, and follow-ups.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">💳</span>
+          <h3>Token &amp; Cost Guardrails</h3>
+          <p>Track input/output tokens and estimated USD cost per turn with configurable session budget limits.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <span>Nexa AI · Built with FastAPI, Google GenAI SDK, and Real-Time SSE</span>
+      <button id="landing-open-settings" class="text-button" type="button">Configure Assistant Settings</button>
+    </footer>
+  </div>
+
+  <!-- Sign In / Sign Up Page View (/login & /signup) -->
+  <div id="auth-view" class="auth-view" hidden>
+    <header class="auth-header">
+      <a class="brand" href="/" aria-label="Nexa AI home">
+        <span class="brand-mark">✦</span>
+        <span>
+          <strong>Nexa AI</strong>
+          <small>Real-time LLM workspace</small>
+        </span>
+      </a>
+      <button id="auth-back-home" class="ghost-btn" type="button">← Back to Home</button>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-intro" aria-label="Nexa AI account benefits">
+        <span class="hero-pill">✦ Your personal AI workspace</span>
+        <h1>Pick up every conversation right where you left it.</h1>
+        <p>Sign in to keep your profile, location preferences, model settings, and real-time AI workspace together.</p>
+        <div class="auth-benefits">
+          <div><span>⚡</span><p><strong>Live answers</strong><small>Stream responses as they are generated.</small></p></div>
+          <div><span>☁</span><p><strong>Your workspace</strong><small>Keep your preferences synced to your account.</small></p></div>
+          <div><span>◈</span><p><strong>Built for context</strong><small>Use live weather, news, FX, and more.</small></p></div>
+        </div>
+      </section>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card-head">
+          <span class="brand-mark auth-logo">✦</span>
+          <h1 id="auth-title">Welcome back</h1>
+          <p id="auth-subtitle">Sign in to sync your profile, location, and Nexa AI workspace.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tab-signup" class="auth-tab" type="button" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+        <div id="auth-error" class="auth-error" hidden role="alert"></div>
+
+        <!-- Sign In Form -->
+        <form id="login-form" class="auth-form">
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <label for="login-password">Password</label>
+          <div class="password-field">
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw-btn" data-target="login-password" aria-label="Show password">Show</button>
+          </div>
+
+          <button id="login-submit-btn" class="primary-btn auth-submit" type="submit">Sign In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form" hidden>
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" type="text" autocomplete="name" placeholder="e.g., Sai Siddharth" minlength="2" maxlength="60" required />
+
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+
+          <label for="signup-password">Password</label>
+          <div class="password-field">
+            <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+            <button type="button" class="toggle-pw-btn" data-target="signup-password" aria-label="Show password">Show</button>
+          </div>
+
+          <label for="signup-city">City for live weather (optional)</label>
+          <input id="signup-city" type="text" placeholder="e.g., Chennai (or leave blank for auto)" maxlength="80" />
+
+          <button id="signup-submit-btn" class="primary-btn auth-submit" type="submit">Create Account</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button id="auth-guest-btn" class="secondary-btn auth-guest" type="button">Continue as Guest →</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- ChatGPT-Style Chat Workspace -->
+  <div id="chat-view" class="workspace-shell" hidden>
+    <div id="menu-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Left Sidebar (Collapsible on desktop, slide-over on mobile) -->
+    <aside id="menu-drawer" class="chatgpt-sidebar" aria-label="Chat sidebar">
+      <div class="sidebar-top-row">
+        <a class="sidebar-brand" href="/" aria-label="Nexa AI home">
+          <span class="brand-dot">✦</span>
+          <strong>Nexa AI</strong>
+        </a>
+        <div class="sidebar-top-actions">
+          <button id="toggle-search-btn" class="icon-ghost-btn" type="button" title="Search chats" aria-label="Search chats">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button id="sidebar-collapse-btn" class="icon-ghost-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-search-box" class="chat-search-box" hidden>
+        <input id="chat-search-input" type="search" placeholder="Search chats..." aria-label="Search chats" />
+      </div>
+
+      <div class="sidebar-primary-nav">
+        <button id="new-chat" class="nav-row-btn active-new" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>New chat</span>
+        </button>
+        <button id="nav-home" class="nav-row-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <button id="open-settings-btn" class="nav-row-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button id="sidebar-clear-chat" class="nav-row-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <span>Clear current chat</span>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section id="pinned-section" class="history-section" hidden>
+          <p class="section-label">Pinned</p>
+          <div id="pinned-list" class="chat-list"></div>
+        </section>
+
+        <section class="history-section">
+          <div class="nav-header">
+            <p class="section-label">Recents</p>
+            <button id="clear-all-chats" class="text-button subtle" type="button">Clear all</button>
+          </div>
+          <div id="chat-list" class="chat-list"></div>
+        </section>
+      </div>
+
+      <!-- Bottom Profile Bar (Just like ChatGPT footer) -->
+      <div class="sidebar-profile-footer">
+        <button id="open-profile-btn" class="profile-footer-btn" type="button">
+          <span id="menu-profile-avatar" class="mini-avatar large">Y</span>
+          <span class="profile-footer-text">
+            <strong id="menu-profile-name">Guest User</strong>
+            <small id="menu-profile-meta">Free · $0.0000</small>
+          </span>
+          <span class="profile-pill-tag">Profile</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Canvas -->
+    <main id="chat-main" class="chat-main empty-state">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-ghost-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+          <button id="topbar-model-btn" class="model-dropdown-btn" type="button" title="Open Assistant Settings">
+            <span>Nexa AI</span>
+            <small id="active-model-label">Gemini 3.5 Flash-Lite</small>
+            <b>▾</b>
+          </button>
+          <span id="mode-pill" class="mode-pill">Streaming</span>
+        </div>
+        <div class="topbar-right">
+          <span id="topbar-usage" class="topbar-usage">0 tokens · $0.0000</span>
+          <span id="status-badge" class="status"><i></i> <span id="status-text">Connecting…</span></span>
+          <button id="back-to-landing" class="ghost-btn" type="button" title="Go to landing page">Home</button>
+        </div>
+      </header>
+
+      <section id="chat" class="conversation" aria-live="polite">
+        <div id="welcome" class="welcome-center">
+          <h1 id="welcome-title">What's on the agenda today?</h1>
+        </div>
+      </section>
+      <button id="jump-to-latest" class="jump-to-latest" type="button" hidden aria-label="Jump to latest message">
+        <span aria-hidden="true">↓</span> Latest
+      </button>
+
+      <!-- Centered on empty chat, docked at bottom during conversation -->
+      <div class="composer-dock">
+        <form id="chat-form" class="composer-pill-wrap">
+          <div id="plus-menu" class="plus-popover" hidden>
+            <button type="button" id="plus-live-tools">
+              <span>⚡</span>
+              <span>Live tools: <strong id="plus-live-state">On</strong></span>
+            </button>
+            <button type="button" id="plus-open-settings">
+              <span>⚙</span>
+              <span>Assistant settings</span>
+            </button>
+            <button type="button" id="plus-open-profile">
+              <span>👤</span>
+              <span>Profile settings</span>
+            </button>
+          </div>
+
+          <div class="composer-pill">
+            <button id="plus-btn" class="pill-icon-btn" type="button" aria-label="More options" title="Tools & settings">+</button>
+            <label class="sr-only" for="prompt">Ask Nexa AI</label>
+            <textarea id="prompt" rows="1" placeholder="Ask Nexa AI" maxlength="12000" required></textarea>
+            <div class="pill-right-tools">
+              <button id="inline-mode-toggle" class="think-pill-btn" type="button" title="Switch between Live Stream and Structured JSON">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+                <span id="inline-mode-label">Structured</span>
+              </button>
+              <button id="mic-btn" class="pill-icon-btn" type="button" aria-label="Voice input" title="Voice input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </button>
+              <button id="stop-stream" class="stop-circle-btn" type="button" hidden aria-label="Stop generating" title="Stop generating">■</button>
+              <button id="send" class="send-circle-btn" type="submit" aria-label="Send message" title="Send message">↑</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="empty-quick-chips" class="empty-quick-chips">
+          <button type="button" data-prompt="What is the weather and current local time right now?">☀ Live weather &amp; time</button>
+          <button type="button" data-prompt="What are the latest top news headlines in technology today?">📰 Latest tech news</button>
+          <button type="button" data-prompt="Convert 100 USD to INR at today's live exchange rate.">💱 USD → INR live rate</button>
+        </div>
+
+        <p id="chat-disclaimer" class="disclaimer" hidden>Nexa AI can make mistakes. Check important info and monitor session usage in Settings.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hidden counter kept synced for compatibility -->
+  <span id="message-count" hidden>0 messages</span>
+  <button id="clear-chat" hidden type="button"></button>
+
+  <!-- Assistant Settings Modal (Opened from Menu -> Settings) -->
+  <div id="settings-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Assistant setup</p>
+          <h2 id="settings-heading">Model, parameters &amp; cost budget</h2>
+        </div>
+        <button id="close-settings-btn" class="close-btn" type="button" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-section">
+          <label for="model-select">Gemini model</label>
+          <select id="model-select"></select>
+
+          <div class="setting-row">
+            <span>Response mode</span>
+            <div class="mode-toggle" role="group" aria-label="Response mode">
+              <button type="button" class="mode-btn active" data-mode="conversational">Live Stream</button>
+              <button type="button" class="mode-btn" data-mode="structured">Structured JSON</button>
+            </div>
+          </div>
+
+          <label class="toggle-row" for="enable-live-tools">
+            <span>Live data tools <small>(weather, time, news, FX, crypto)</small></span>
+            <input id="enable-live-tools" type="checkbox" checked />
+          </label>
+
+          <label for="instructions">Custom instructions</label>
+          <textarea id="instructions" rows="3">You are Nexa AI, a helpful and friendly AI assistant. Give clear and accurate answers.</textarea>
+
+          <div class="sliders-grid">
+            <div class="setting-row">
+              <label for="temperature">Creativity <output id="temperature-value">0.7</output></label>
+              <input id="temperature" type="range" min="0" max="1" step="0.1" value="0.7" />
+            </div>
+
+            <div class="setting-row">
+              <label for="top-p">Top-P <output id="top-p-value">0.95</output></label>
+              <input id="top-p" type="range" min="0.1" max="1" step="0.05" value="0.95" />
+            </div>
+
+            <div class="setting-row">
+              <label for="max-tokens">Response length <output id="tokens-value">8192</output></label>
+              <input id="max-tokens" type="range" min="128" max="32768" step="512" value="8192" />
+            </div>
+
+            <div class="setting-row">
+              <label for="history-window">Context window (msgs) <output id="history-window-value">20</output></label>
+              <input id="history-window" type="range" min="2" max="40" step="2" value="20" />
+            </div>
+          </div>
+        </div>
+
+        <section class="budget-card" aria-label="Token usage and API cost management">
+          <div class="budget-head">
+            <span>Session usage &amp; cost</span>
+            <button id="reset-usage" class="text-button subtle" type="button">Reset usage</button>
+          </div>
+          <div class="usage-grid">
+            <div>
+              <small>Tokens</small>
+              <strong id="session-tokens">0</strong>
+            </div>
+            <div>
+              <small>Est. cost</small>
+              <strong id="session-cost">$0.0000</strong>
+            </div>
+          </div>
+          <div class="setting-row compact">
+            <label for="budget-limit">Budget cap ($ USD) <output id="budget-limit-value">$0.50</output></label>
+            <input id="budget-limit" type="range" min="0.05" max="5" step="0.05" value="0.50" />
+          </div>
+          <div class="budget-track" aria-hidden="true">
+            <div id="budget-fill" class="budget-fill" style="width: 0%"></div>
+          </div>
+          <p id="budget-note" class="budget-note">0% of session budget used</p>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <button id="settings-done-btn" class="primary-btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Settings Modal (Opened from Menu -> Profile) -->
+  <div id="profile-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="profile-heading">
+    <div class="modal-card compact-modal">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Personalization</p>
+          <h2 id="profile-heading">Profile settings</h2>
+        </div>
+        <button id="close-profile-btn" class="close-btn" type="button" aria-label="Close profile settings">✕</button>
+      </div>
+
+      <form id="profile-form" class="modal-body">
+        <div class="profile-preview-row">
+          <span id="profile-preview-avatar" class="mini-avatar xl">Y</span>
+          <div>
+            <strong id="profile-preview-name">Guest User</strong>
+            <small id="profile-preview-sub">Auto-detected location</small>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <label for="profile-name">Display name</label>
+          <input id="profile-name" type="text" placeholder="e.g., Sai Siddharth" maxlength="40" />
+
+          <label for="profile-role">Role or bio (optional)</label>
+          <input id="profile-role" type="text" placeholder="e.g., Python Developer" maxlength="60" />
+
+          <label for="profile-city">Default city for live weather (optional)</label>
+          <input id="profile-city" type="text" placeholder="Leave blank for automatic IP detection" maxlength="80" />
+
+          <div class="setting-row">
+            <span>Avatar color</span>
+            <div id="avatar-colors" class="color-swatches" role="group" aria-label="Avatar color">
+              <button type="button" class="swatch active" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Royal Blue"></button>
+              <button type="button" class="swatch" data-color="#4f46e5" style="background:#4f46e5" aria-label="Indigo"></button>
+              <button type="button" class="swatch" data-color="#10b981" style="background:#10b981" aria-label="Emerald"></button>
+              <button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+              <button type="button" class="swatch" data-color="#374151" style="background:#374151" aria-label="Slate"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer profile-modal-footer">
+          <button id="profile-signin-btn" class="ghost-btn" type="button">Sign In / Sign Up</button>
+          <button id="profile-logout-btn" class="danger-ghost-btn" type="button" hidden>Sign Out</button>
+          <div class="footer-right-btns">
+            <button id="profile-reset-btn" class="secondary-btn" type="button">Reset</button>
+            <button type="submit" class="primary-btn">Save Profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
